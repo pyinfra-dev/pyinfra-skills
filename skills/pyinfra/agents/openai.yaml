@@ -1,0 +1,4 @@
+interface:
+  display_name: "pyinfra"
+  short_description: "Write and test pyinfra deploys"
+  default_prompt: "Use $pyinfra to write a deploy for this, then test it in a container with check_deploy.py."
