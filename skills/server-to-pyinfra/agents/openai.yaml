@@ -1,0 +1,4 @@
+interface:
+  display_name: "Server to pyinfra"
+  short_description: "Turn a server set up by hand into a pyinfra deploy"
+  default_prompt: "Use $server-to-pyinfra to turn my snapshot of web-1 into a pyinfra deploy and check it rebuilds the server."
