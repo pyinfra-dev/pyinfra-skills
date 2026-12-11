@@ -1,0 +1,47 @@
+name: Lint & Test
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+      - run: uvx ruff check
+      - run: uvx ruff format --check
+      - run: shellcheck $(git ls-files '*.sh')
+
+  unit-test:
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.14"]
+        pyinfra: [locked]
+        include:
+          - python-version: "3.14"
+            pyinfra: latest
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - if: matrix.pyinfra == 'latest'
+        run: uv lock --upgrade-package pyinfra
+      - run: uv run pytest -m "not docker"
+
+  docker-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.14"
+      - run: uv run pytest -m docker -rs
