@@ -1,0 +1,4 @@
+interface:
+  display_name: "Extending pyinfra"
+  short_description: "Write your own pyinfra operations, facts and connectors"
+  default_prompt: "Use $extending-pyinfra to write a pyinfra operation and fact for this, with tests."
