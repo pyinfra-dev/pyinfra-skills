@@ -1,0 +1,14 @@
+{
+  "name": "pyinfra",
+  "owner": {
+    "name": "pyinfra"
+  },
+  "description": "Agent skills for pyinfra: write and test deploys and your own operations, facts and connectors, and convert Ansible, Dockerfiles and hand-managed servers to pyinfra.",
+  "plugins": [
+    {
+      "name": "pyinfra",
+      "source": "./",
+      "description": "Skills for pyinfra: write and test deploys and your own operations, facts and connectors, convert Ansible playbooks and Dockerfiles to pyinfra, and turn servers set up by hand into deploys."
+    }
+  ]
+}

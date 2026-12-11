@@ -1,0 +1,19 @@
+{
+  "name": "pyinfra",
+  "version": "0.1.0",
+  "description": "Skills for pyinfra: write and test deploys and your own operations, facts and connectors, convert Ansible playbooks and Dockerfiles to pyinfra, and turn servers set up by hand into deploys.",
+  "author": {
+    "name": "pyinfra",
+    "url": "https://pyinfra.com"
+  },
+  "homepage": "https://pyinfra.com",
+  "license": "MIT",
+  "keywords": [
+    "pyinfra",
+    "infrastructure",
+    "ansible",
+    "dockerfile",
+    "devops",
+    "reverse-engineering"
+  ]
+}

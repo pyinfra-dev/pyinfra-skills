@@ -1,0 +1,20 @@
+{
+  "name": "pyinfra",
+  "interface": {
+    "displayName": "pyinfra"
+  },
+  "plugins": [
+    {
+      "name": "pyinfra",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
