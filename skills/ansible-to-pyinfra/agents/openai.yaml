@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ansible to pyinfra"
+  short_description: "Convert Ansible playbooks, roles and inventories"
+  default_prompt: "Use $ansible-to-pyinfra to convert this playbook to pyinfra and test the result."

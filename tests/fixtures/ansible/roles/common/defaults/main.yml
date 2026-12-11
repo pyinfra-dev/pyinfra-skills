@@ -1,0 +1,4 @@
+timezone: UTC
+ops_users:
+  - name: alice
+  - name: bob

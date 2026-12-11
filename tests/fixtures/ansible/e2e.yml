@@ -1,0 +1,51 @@
+# Only modules the converter handles mechanically, and that work in a container
+- name: App host
+  hosts: web
+  become: true
+  vars:
+    app_user: app
+    app_port: 8080
+  tasks:
+    - name: Install packages
+      apt:
+        name: [jq, nginx-light]
+        update_cache: true
+    - name: App user
+      user:
+        name: "{{ app_user }}"
+        system: true
+        shell: /usr/sbin/nologin
+    - name: App directory
+      file:
+        path: /opt/app
+        state: directory
+        owner: "{{ app_user }}"
+        mode: "0755"
+    - name: Settings file
+      copy:
+        content: "port={{ app_port }}\n"
+        dest: /opt/app/settings.ini
+      notify: restart app
+    - name: Site config
+      template:
+        src: site.conf.j2
+        dest: /etc/nginx/sites-available/app.conf
+      notify: restart app
+    - name: Enable site
+      file:
+        src: /etc/nginx/sites-available/app.conf
+        dest: /etc/nginx/sites-enabled/app.conf
+        state: link
+    - name: Tune nginx workers
+      lineinfile:
+        path: /etc/nginx/nginx.conf
+        regexp: '^worker_processes'
+        line: worker_processes 2;
+    - name: Marker files
+      copy:
+        content: "{{ item }}\n"
+        dest: "/opt/app/{{ item }}.txt"
+      loop: [a, b]
+  handlers:
+    - name: restart app
+      command: touch /opt/app/restarted

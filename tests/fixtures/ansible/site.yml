@@ -1,0 +1,77 @@
+- name: Web servers
+  hosts: web
+  become: true
+  vars:
+    app_user: app
+    app_port: 8080
+    packages: [nginx, curl]
+  roles:
+    - common
+  tasks:
+    - name: Install packages
+      apt:
+        name: "{{ packages }}"
+        state: present
+        update_cache: true
+    - name: Create app user
+      user:
+        name: "{{ app_user }}"
+        system: true
+        shell: /usr/sbin/nologin
+    - name: App directory
+      file:
+        path: /opt/app
+        state: directory
+        owner: "{{ app_user }}"
+        mode: 0755
+    - name: Configure nginx site
+      template:
+        src: site.conf.j2
+        dest: /etc/nginx/sites-available/app.conf
+      notify: reload nginx
+    - name: Enable site
+      file:
+        src: /etc/nginx/sites-available/app.conf
+        dest: /etc/nginx/sites-enabled/app.conf
+        state: link
+      notify: reload nginx
+    - name: Disable root SSH login
+      lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^#?PermitRootLogin'
+        line: PermitRootLogin no
+    - name: Install tools
+      apt:
+        name: "{{ item }}"
+      loop: [jq, htop]
+    - name: Write marker files
+      copy:
+        content: "hello {{ item }}\n"
+        dest: "/opt/app/{{ item }}.txt"
+      loop: [a, b]
+    - name: Initialise app
+      command: /opt/app/bin/init creates=/opt/app/.initialised
+      register: init
+    - name: Seed data after init
+      shell: /opt/app/bin/seed
+      when: init.changed
+    - name: Only on Ubuntu
+      apt:
+        name: ubuntu-advantage-tools
+      when: ansible_distribution == "Ubuntu"
+    - name: Firewall
+      community.general.ufw:
+        rule: allow
+        port: "{{ app_port }}"
+    - name: Register nginx version
+      command: nginx -v
+      register: nginx_version
+      changed_when: false
+    - name: Show version
+      debug:
+        var: nginx_version.stderr
+  handlers:
+    - name: reload nginx
+      service:
+        name: nginx
+        state: reloaded

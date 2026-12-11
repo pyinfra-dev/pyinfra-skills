@@ -1,0 +1,15 @@
+- name: Base packages
+  apt:
+    name: [htop, vim]
+- name: Message of the day
+  copy:
+    src: motd
+    dest: /etc/motd
+    mode: "0644"
+- include_tasks: users.yml
+- name: Timezone
+  file:
+    src: "/usr/share/zoneinfo/{{ timezone }}"
+    dest: /etc/localtime
+    state: link
+    force: true

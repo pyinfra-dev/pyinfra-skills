@@ -1,0 +1,11 @@
+- name: Ops group
+  group:
+    name: ops
+    system: true
+- name: Ops users
+  user:
+    name: "{{ item.name }}"
+    groups: ops
+    append: true
+    shell: /bin/bash
+  loop: "{{ ops_users }}"
