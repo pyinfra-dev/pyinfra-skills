@@ -1596,8 +1596,11 @@ def test_snapshot_sh_leaves_out_and_records_names_with_a_newline(tmp_path):
     shell = (etc_files + record).replace("/etc", str(etc))
     subprocess.run(["sh", "-fc", shell], env={"S": str(tmp_path), "PATH": PATH}, check=True)
     recorded = (tmp_path / "odd-names.txt").read_text().splitlines()
+    # GNU ls, which servers have, escapes spaces too
+    gnu_ls = subprocess.run(["ls", "--version"], capture_output=True, env={"PATH": PATH})
+    space = "space.pem\\ " if gnu_ls.returncode == 0 else "space.pem "
     assert sorted(recorded) == sorted(
-        f"{etc}/ssl/{name}" for name in ("tls\\ncert.pem", "space.pem ", "tab.pem\\t", "cr.pem\\r")
+        f"{etc}/ssl/{name}" for name in ("tls\\ncert.pem", space, "tab.pem\\t", "cr.pem\\r")
     )
 
 
