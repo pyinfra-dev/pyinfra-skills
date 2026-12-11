@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dockerfile to pyinfra"
+  short_description: "Set up what a Dockerfile builds on a server, without Docker"
+  default_prompt: "Use $dockerfile-to-pyinfra to turn this Dockerfile into a pyinfra deploy for a VM."
